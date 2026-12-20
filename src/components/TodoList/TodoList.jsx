@@ -1,19 +1,29 @@
 import { Trans, Plural } from "@lingui/react/macro";
+import { msg } from "@lingui/core/macro";
+import { useLingui } from "@lingui/react";
 import { useTodoContext } from "../../contexts/TodoContext";
 import TodoForm from "./TodoForm";
 import TodoItem from "./TodoItem";
 
 export default function TodoList() {
-  const { selectors } = useTodoContext();
+  const { state, actions, selectors } = useTodoContext();
+  const { _ } = useLingui();
   const todos = selectors.getTodos();
   const stats = selectors.getStats();
+
+  const getFilterClass = (name) => {
+    if (state.filter === name) {
+      return "filter-active";
+    }
+    return "";
+  };
 
   return (
     <div>
       <h1>
         <Trans>Mes tâches</Trans>
       </h1>
-            <p>
+      <p>
         <Trans>
           {stats.completed} / {stats.total} tâches terminées
         </Trans>
@@ -24,6 +34,29 @@ export default function TodoList() {
           </span>
         )}
       </p>
+      <div role="group" aria-label={_(msg`Filtrer les tâches`)}>
+        <button
+          type="button"
+          className={getFilterClass("all")}
+          onClick={() => actions.setFilter("all")}
+        >
+          <Trans>Toutes</Trans>
+        </button>
+        <button
+          type="button"
+          className={getFilterClass("active")}
+          onClick={() => actions.setFilter("active")}
+        >
+          <Trans>Actives</Trans>
+        </button>
+        <button
+          type="button"
+          className={getFilterClass("completed")}
+          onClick={() => actions.setFilter("completed")}
+        >
+          <Trans>Terminées</Trans>
+        </button>
+      </div>
       <TodoForm />
       <ul>
         {todos.map((todo) => (
