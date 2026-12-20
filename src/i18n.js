@@ -6,6 +6,7 @@ export async function activate(locale) {
 
   i18n.load(locale, messages);
   i18n.activate(locale);
+  document.documentElement.lang = locale;
 }
 
 export { i18n, I18nProvider };
