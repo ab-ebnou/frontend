@@ -1,0 +1,61 @@
+.app-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 16px 0;
+  margin-bottom: 24px;
+  border-bottom: 1px solid #d0d0d0;
+}
+
+.app-header__skip-link {
+  position: absolute;
+  top: -100px;
+  left: 0;
+  z-index: 2;
+  padding: 8px 12px;
+  background: #ffffff;
+  color: #1a56db;
+}
+
+.app-header__skip-link:focus {
+  top: 8px;
+}
+
+.app-header__brand {
+  color: #1f1f1f;
+  font-size: 20px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.app-header__brand:hover {
+  color: #1a56db;
+}
+
+.app-header__controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.app-header__language {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+@media (max-width: 540px) {
+  .app-header {
+    align-items: flex-start;
+  }
+
+  .app-header__controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+}

@@ -6,3 +6,152 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
+
+#. placeholder {0}: stats.active
+#: src/components/TodoList/TodoList.jsx:33
+msgid "{0, plural, one {# restante} other {# restantes}}"
+msgstr "{0, plural, one {# task remaining} other {# tasks remaining}}"
+
+#. placeholder {0}: stats.completed
+#. placeholder {1}: stats.total
+#: src/components/TodoList/TodoList.jsx:27
+msgid "{0} / {1} tâches terminées"
+msgstr "{0} / {1} tasks completed"
+
+#: src/components/ErrorPages/PageNotFound.jsx:20
+#: src/components/Navbar.jsx:121
+msgid "Accueil"
+msgstr "Home"
+
+#: src/components/TodoList/TodoList.jsx:50
+msgid "Actives"
+msgstr "Active"
+
+#: src/components/TodoList/TodoForm.jsx:34
+msgid "Ajouter"
+msgstr "Add"
+
+#: src/components/TodoList/TodoForm.jsx:31
+msgid "Ajouter une nouvelle tâche..."
+msgstr "Add a new task..."
+
+#: src/components/Header.jsx:12
+msgid "Aller au contenu principal"
+msgstr "Skip to main content"
+
+#: src/components/TodoList/TodoItem.jsx:71
+msgid "Archiver"
+msgstr "Archive"
+
+#: src/components/Navbar.jsx:158
+msgid "Archives"
+msgstr "Archives"
+
+#: src/components/TodoList/TodoList.jsx:63
+msgid "Aucune tâche à afficher"
+msgstr "No tasks to display"
+
+#: src/components/ArchivedTaskList.jsx:15
+msgid "Aucune tâche archivée"
+msgstr "No archived tasks"
+
+#: src/components/Home/Home.jsx:13
+msgid "Bienvenue"
+msgstr "Welcome"
+
+#: src/components/ErrorPages/PageNotFound.jsx:16
+msgid "Cette page est introuvable ou a été déplacée."
+msgstr "This page could not be found or may have been moved."
+
+#: src/components/TodoList/TodoForm.jsx:40
+msgid "Chargement en cours..."
+msgstr "Loading..."
+
+#: src/components/TodoList/TodoItem.jsx:64
+msgid "Éditer"
+msgstr "Edit"
+
+#: src/components/TodoList/TodoList.jsx:37
+msgid "Filtrer les tâches"
+msgstr "Filter tasks"
+
+#: src/components/LangSelector.jsx:14
+msgid "Langue"
+msgstr "Language"
+
+#: src/components/ErrorPages/PageNotFound.jsx:18
+msgid "Liens de secours"
+msgstr "Helpful links"
+
+#: src/components/ErrorPages/PageNotFound.jsx:24
+#: src/components/Navbar.jsx:149
+msgid "Liste des tâches"
+msgstr "Task list"
+
+#: src/components/Header.jsx:15
+msgid "Ma TodoList"
+msgstr "My Todo List"
+
+#: src/components/TodoList/TodoList.jsx:24
+msgid "Mes tâches"
+msgstr "My tasks"
+
+#: src/components/TodoList/TodoItem.jsx:56
+msgid "Modifier la tâche"
+msgstr "Edit task"
+
+#: src/components/Navbar.jsx:109
+msgid "Navigation principale"
+msgstr "Main navigation"
+
+#: src/components/TodoList/TodoForm.jsx:24
+msgid "Nouvelle tâche"
+msgstr "New task"
+
+#: src/components/ErrorPages/PageNotFound.jsx:13
+msgid "Page introuvable (404)"
+msgstr "Page not found (404)"
+
+#: src/components/ArchivedTaskList.jsx:26
+msgid "Restaurer"
+msgstr "Restore"
+
+#: src/components/TodoList/TodoItem.jsx:68
+msgid "Supprimer"
+msgstr "Delete"
+
+#: src/components/Navbar.jsx:134
+msgid "Tâches"
+msgstr "Tasks"
+
+#: src/components/Home/Home.jsx:21
+msgid "Tâches à faire"
+msgstr "Tasks to do"
+
+#: src/components/ArchivedTaskList.jsx:11
+msgid "Tâches archivées"
+msgstr "Archived tasks"
+
+#: src/components/Home/Home.jsx:27
+msgid "Tâches terminées"
+msgstr "Completed tasks"
+
+#: src/components/TodoList/TodoList.jsx:57
+msgid "Terminées"
+msgstr "Completed"
+
+#: src/components/Home/Home.jsx:33
+msgid "Total des tâches"
+msgstr "Total tasks"
+
+#: src/components/TodoList/TodoList.jsx:43
+msgid "Toutes"
+msgstr "All"
+
+#: src/components/Home/Home.jsx:16
+msgid "Voici un aperçu de vos tâches."
+msgstr "Here is an overview of your tasks."
+
+#: src/components/Home/Home.jsx:39
+msgid "Voir la liste des tâches"
+msgstr "View task list"
