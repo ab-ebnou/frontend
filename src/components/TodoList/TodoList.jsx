@@ -1,6 +1,7 @@
 import { Trans } from "@lingui/react/macro";
 import { useTodoContext } from "../../contexts/TodoContext";
 import TodoForm from "./TodoForm";
+import TodoItem from "./TodoItem";
 
 export default function TodoList() {
   const { selectors } = useTodoContext();
@@ -14,7 +15,7 @@ export default function TodoList() {
       <TodoForm />
       <ul>
         {todos.map((todo) => (
-          <li key={todo.id}>{todo.text}</li>
+          <TodoItem key={todo.id} todo={todo} />
         ))}
       </ul>
     </div>
