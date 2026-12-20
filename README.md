@@ -53,8 +53,10 @@ src/
 ├── components/
 │   ├── ErrorPages/      page 404
 │   ├── Home/            page d'accueil
+│   ├── Navbar/          barre de navigation (code fourni + navigation clavier)
 │   ├── TodoList/        TodoList, TodoItem, TodoForm
-│   ├── Header, Navbar, LangSelector
+│   ├── Header
+│   ├── LangSelector
 │   └── ArchivedTaskList
 ├── contexts/            TodoContext
 ├── hooks/               useTodoApi
@@ -71,8 +73,8 @@ src/
 | Membre | Travail réalisé |
 |---|---|
 | Yanis | Création du projet Vite, installation de Lingui et React Router, arborescence, `path.js`, `TodoReducer`, `useTodoApi`, `TodoContext` |
-| Abdelrahman | Dépôt du projet, `Header`, `Navbar`, `LangSelector`, page 404, page d'accueil, `ArchivedTaskList` |
-| Jamel | Intégration du `TodoProvider` et des routes, `TodoForm`, `TodoItem`, `TodoList` (statistiques, filtres, empty-state), CSS de l'application, langue de la page, nettoyage du projet |
+| Abdelrahman | Dépôt du projet, `Header`, `LangSelector`, page 404, page d'accueil, `ArchivedTaskList` |
+| Jamel | Intégration du `TodoProvider` et des routes, `TodoForm`, `TodoItem`, `TodoList` (statistiques, filtres, empty-state), `Navbar` (code fourni complété avec la navigation clavier), CSS de l'application, langue de la page, nettoyage du projet |
 
 ## Remarque
 
