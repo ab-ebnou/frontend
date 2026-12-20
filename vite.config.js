@@ -9,6 +9,6 @@ export default defineConfig({
         plugins: ["@lingui/babel-plugin-lingui-macro"],
       },
     }),
-    lingui(),
+    lingui({ macroTransform: true }),
   ],
 });
