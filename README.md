@@ -1,17 +1,79 @@
-# React + Vite
+# Todo List – Projet fil rouge Web front-end (ENSICAEN 2A)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Application de gestion de tâches réalisée en React dans le cadre des TP2 à TP6.
 
-Currently, two official plugins are available:
+## Membres du groupe
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Yanis
+- Abdelrahman
+- Jamel Eddine Dridi
 
-## React Compiler
+## Fonctionnalités
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Ajout, modification, suppression et validation de tâches
+- Filtres : toutes, actives, terminées
+- Statistiques des tâches terminées et restantes
+- Archivage et restauration des tâches
+- Données récupérées depuis l'API DummyJSON, avec gestion du chargement, des erreurs et retour arrière (rollback) en cas d'échec
+- Traduction français / anglais
+- Navigation entre les pages : accueil, tâches, archives, page 404
+- Navigation au clavier et accessibilité
 
-## Expanding the ESLint configuration
+## Technologies
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-# frontend
+- React + Vite
+- Context et Reducer pour l'état global
+- Hook personnalisé `useTodoApi`
+- React Router (`HashRouter`)
+- Lingui pour l'internationalisation
+
+## Lancer le projet
+
+Node.js 22 ou plus est nécessaire.
+
+```bash
+yarn install
+yarn run dev
+```
+
+Puis ouvrir http://localhost:5173
+
+Pour mettre à jour les traductions :
+
+```bash
+yarn run extract
+yarn run compile
+```
+
+## Structure
+
+```
+src/
+├── assets/
+├── components/
+│   ├── ErrorPages/      page 404
+│   ├── Home/            page d'accueil
+│   ├── TodoList/        TodoList, TodoItem, TodoForm
+│   ├── Header, Navbar, LangSelector
+│   └── ArchivedTaskList
+├── contexts/            TodoContext
+├── hooks/               useTodoApi
+├── reducers/            TodoReducer
+├── locales/             traductions fr / en
+├── i18n.js
+├── path.js
+├── App.jsx
+└── main.jsx
+```
+
+## Répartition du travail
+
+| Membre | Travail réalisé |
+|---|---|
+| Yanis | Création du projet Vite, installation de Lingui et React Router, arborescence, `path.js`, `TodoReducer`, `useTodoApi`, `TodoContext` |
+| Abdelrahman | Dépôt du projet, `Header`, `Navbar`, `LangSelector`, page 404, page d'accueil, `ArchivedTaskList` |
+| Jamel | Intégration du `TodoProvider` et des routes, `TodoForm`, `TodoItem`, `TodoList` (statistiques, filtres, empty-state), CSS de l'application, langue de la page, nettoyage du projet |
+
+## Remarque
+
+La configuration Lingui de l'énoncé ne fonctionnait plus avec `@vitejs/plugin-react` en version 6 : l'option `babel` est ignorée. Nous avons ajouté `macroTransform: true` au plugin Lingui dans `vite.config.js`, comme l'indique la documentation de `@lingui/vite-plugin`.
