@@ -58,6 +58,11 @@ export default function TodoList() {
         </button>
       </div>
       <TodoForm />
+      {!state.loading && todos.length === 0 && (
+        <div className="empty-state">
+          <Trans>Aucune tâche à afficher</Trans>
+        </div>
+      )}
       <ul>
         {todos.map((todo) => (
           <TodoItem key={todo.id} todo={todo} />
