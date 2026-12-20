@@ -2,7 +2,7 @@ import { Link } from "react-router";
 import { Trans } from "@lingui/react/macro";
 import { PATHS } from "../path";
 import LangSelector from "./LangSelector";
-import Navbar from "./Navbar";
+import Navbar from "./Navbar/Navbar";
 import "./Header.css";
 
 export default function Header() {

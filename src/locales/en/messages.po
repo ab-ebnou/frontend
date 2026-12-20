@@ -19,7 +19,7 @@ msgid "{0} / {1} tâches terminées"
 msgstr "{0} / {1} tasks completed"
 
 #: src/components/ErrorPages/PageNotFound.jsx:20
-#: src/components/Navbar.jsx:121
+#: src/components/Navbar/Navbar.jsx:106
 msgid "Accueil"
 msgstr "Home"
 
@@ -35,7 +35,7 @@ msgstr "Add"
 msgid "Ajouter une nouvelle tâche..."
 msgstr "Add a new task..."
 
-#: src/components/Header.jsx:12
+#: src/components/Header.jsx:21
 msgid "Aller au contenu principal"
 msgstr "Skip to main content"
 
@@ -44,8 +44,8 @@ msgid "Archiver"
 msgstr "Archive"
 
 #: src/components/Navbar.jsx:158
-msgid "Archives"
-msgstr "Archives"
+#~ msgid "Archives"
+#~ msgstr "Archives"
 
 #: src/components/TodoList/TodoList.jsx:63
 msgid "Aucune tâche à afficher"
@@ -84,11 +84,10 @@ msgid "Liens de secours"
 msgstr "Helpful links"
 
 #: src/components/ErrorPages/PageNotFound.jsx:24
-#: src/components/Navbar.jsx:149
 msgid "Liste des tâches"
 msgstr "Task list"
 
-#: src/components/Header.jsx:15
+#: src/components/Header.jsx:24
 msgid "Ma TodoList"
 msgstr "My Todo List"
 
@@ -101,8 +100,8 @@ msgid "Modifier la tâche"
 msgstr "Edit task"
 
 #: src/components/Navbar.jsx:109
-msgid "Navigation principale"
-msgstr "Main navigation"
+#~ msgid "Navigation principale"
+#~ msgstr "Main navigation"
 
 #: src/components/TodoList/TodoForm.jsx:24
 msgid "Nouvelle tâche"
@@ -120,7 +119,8 @@ msgstr "Restore"
 msgid "Supprimer"
 msgstr "Delete"
 
-#: src/components/Navbar.jsx:134
+#: src/components/Navbar/Navbar.jsx:111
+#: src/components/Navbar/Navbar.jsx:115
 msgid "Tâches"
 msgstr "Tasks"
 
@@ -129,6 +129,7 @@ msgid "Tâches à faire"
 msgstr "Tasks to do"
 
 #: src/components/ArchivedTaskList.jsx:11
+#: src/components/Navbar/Navbar.jsx:119
 msgid "Tâches archivées"
 msgstr "Archived tasks"
 
