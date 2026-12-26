@@ -1,12 +1,13 @@
-import React, { useState, useRef, useEffect } from "react";
-import { ArchiveX, ChevronDown, ListCheck, Home } from "lucide-react";
+import { useState, useRef, useEffect } from "react";
+import { ChevronDown, ListCheck, Home } from "lucide-react";
 import { msg } from "@lingui/core/macro";
-import "./Navbar.css";
 import { useLingui } from "@lingui/react";
 import { NavLink } from "react-router";
 import { PATHS } from "../../path";
+import "./Navbar.css";
 
 function RegularMenuItem({ item, handleKeyDown }) {
+  const Icon = item.icon;
   return (
     <NavLink
       data-item-id={item.id}
@@ -15,49 +16,9 @@ function RegularMenuItem({ item, handleKeyDown }) {
       role="menuitem"
       onKeyDown={(e) => handleKeyDown(e, item.id, false)}
     >
-      <item.icon className="navbar-icon" />
+      <Icon className="navbar-icon" aria-hidden="true" />
       {item.label}
     </NavLink>
-  );
-}
-
-function DropdownMenuItem({
-  handleSubmenuKeyDown,
-  handleKeyDown,
-  activeDropdown,
-  setActiveDropdown,
-  item,
-}) {
-  return (
-    <>
-      <button
-        id={`menu-button-${item.id}`}
-        data-item-id={item.id}
-        className="navbar-button"
-        role="menuitem"
-        aria-haspopup="true"
-        aria-expanded={activeDropdown === item.id}
-        onKeyDown={(e) => handleKeyDown(e, item.id, true)}
-        onClick={() =>
-          setActiveDropdown(activeDropdown === item.id ? null : item.id)
-        }
-        onMouseEnter={() => setActiveDropdown(item.id)}
-      >
-        <item.icon className="navbar-icon" />
-        {item.label}
-        <ChevronDown
-          className={`navbar-chevron ${activeDropdown === item.id ? "navbar-chevron--rotated" : ""}`}
-        />
-      </button>
-
-      {activeDropdown === item.id && (
-        <DropDownMenu
-          handleSubmenuKeyDown={handleSubmenuKeyDown}
-          setActiveDropdown={setActiveDropdown}
-          item={item}
-        />
-      )}
-    </>
   );
 }
 
@@ -79,6 +40,7 @@ function DropDownMenu({ handleSubmenuKeyDown, setActiveDropdown, item }) {
             to={child.href}
             className="navbar-dropdown-item"
             role="menuitem"
+            onClick={() => setActiveDropdown(null)}
             onKeyDown={(e) =>
               handleSubmenuKeyDown(e, item.id, item.children, index)
             }
@@ -90,14 +52,54 @@ function DropDownMenu({ handleSubmenuKeyDown, setActiveDropdown, item }) {
     </div>
   );
 }
+
+function DropdownMenuItem({
+  handleSubmenuKeyDown,
+  handleKeyDown,
+  activeDropdown,
+  setActiveDropdown,
+  item,
+}) {
+  const Icon = item.icon;
+  const isExpanded = activeDropdown === item.id;
+
+  return (
+    <>
+      <button
+        type="button"
+        id={`menu-button-${item.id}`}
+        data-item-id={item.id}
+        className="navbar-button"
+        role="menuitem"
+        aria-haspopup="true"
+        aria-expanded={isExpanded}
+        onKeyDown={(e) => handleKeyDown(e, item.id, true)}
+        onClick={() => setActiveDropdown(isExpanded ? null : item.id)}
+        onMouseEnter={() => setActiveDropdown(item.id)}
+      >
+        <Icon className="navbar-icon" aria-hidden="true" />
+        {item.label}
+        <ChevronDown
+          aria-hidden="true"
+          className={`navbar-chevron ${isExpanded ? "navbar-chevron--rotated" : ""}`}
+        />
+      </button>
+
+      {isExpanded && (
+        <DropDownMenu
+          handleSubmenuKeyDown={handleSubmenuKeyDown}
+          setActiveDropdown={setActiveDropdown}
+          item={item}
+        />
+      )}
+    </>
+  );
+}
+
 export default function Navbar() {
-  const [isOpen, setIsOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState(null);
   const menubarRef = useRef(null);
-  const mobileMenuRef = useRef(null);
   const { _ } = useLingui();
-
-  // Configuration des éléments de navigation
 
   const navItems = [
     {
@@ -139,16 +141,12 @@ export default function Navbar() {
   };
 
   const handleKeyDown = (event, itemId, hasChildren = false) => {
-    const items = navItems;
-    const currentIndex = items.findIndex((item) => item.id === itemId);
+    const currentIndex = navItems.findIndex((item) => item.id === itemId);
 
     switch (event.key) {
       case "ArrowRight": {
         event.preventDefault();
-        let nextIndex = 0;
-        if (currentIndex < items.length - 1) {
-          nextIndex = currentIndex + 1;
-        }
+        const nextIndex = currentIndex < navItems.length - 1 ? currentIndex + 1 : 0;
         setActiveDropdown(null);
         focusItem(nextIndex);
         break;
@@ -156,25 +154,23 @@ export default function Navbar() {
 
       case "ArrowLeft": {
         event.preventDefault();
-        let previousIndex = items.length - 1;
-        if (currentIndex > 0) {
-          previousIndex = currentIndex - 1;
-        }
+        const previousIndex = currentIndex > 0 ? currentIndex - 1 : navItems.length - 1;
         setActiveDropdown(null);
         focusItem(previousIndex);
         break;
       }
 
-      case "ArrowDown":
+      case "ArrowDown": {
         if (hasChildren) {
           event.preventDefault();
           setActiveDropdown(itemId);
           focusFirstSubmenuItem(itemId);
         }
         break;
+      }
 
       case "Enter":
-      case " ":
+      case " ": {
         if (hasChildren) {
           event.preventDefault();
           if (activeDropdown === itemId) {
@@ -185,9 +181,14 @@ export default function Navbar() {
           }
         }
         break;
+      }
 
-      case "Escape":
+      case "Escape": {
         setActiveDropdown(null);
+        break;
+      }
+
+      default:
         break;
     }
   };
@@ -196,10 +197,7 @@ export default function Navbar() {
     switch (event.key) {
       case "ArrowDown": {
         event.preventDefault();
-        let nextIndex = 0;
-        if (currentIndex < children.length - 1) {
-          nextIndex = currentIndex + 1;
-        }
+        const nextIndex = currentIndex < children.length - 1 ? currentIndex + 1 : 0;
         const nextItem = document.querySelector(
           `[data-submenu="${parentId}"] [data-submenu-index="${nextIndex}"]`,
         );
@@ -209,10 +207,7 @@ export default function Navbar() {
 
       case "ArrowUp": {
         event.preventDefault();
-        let previousIndex = children.length - 1;
-        if (currentIndex > 0) {
-          previousIndex = currentIndex - 1;
-        }
+        const previousIndex = currentIndex > 0 ? currentIndex - 1 : children.length - 1;
         const previousItem = document.querySelector(
           `[data-submenu="${parentId}"] [data-submenu-index="${previousIndex}"]`,
         );
@@ -232,39 +227,37 @@ export default function Navbar() {
         break;
       }
 
-      case "Tab":
+      case "Tab": {
         setActiveDropdown(null);
+        break;
+      }
+
+      default:
         break;
     }
   };
 
-  // Fermeture des menus au clic extérieur
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (menubarRef.current && !menubarRef.current.contains(event.target)) {
         setActiveDropdown(null);
       }
-      if (
-        mobileMenuRef.current &&
-        !mobileMenuRef.current.contains(event.target) &&
-        !event.target.closest('[aria-label="Toggle menu"]')
-      ) {
-        setIsOpen(false);
-      }
     };
 
     document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
   }, []);
 
   return (
-    <nav className="navbar" role="navigation" aria-label="Main navigation">
+    <nav className="navbar" aria-label={_(msg`Navigation principale`)}>
       <div className="navbar-container">
         <div
           ref={menubarRef}
           className="navbar-menubar"
           role="menubar"
-          aria-label="Main menu"
+          aria-label={_(msg`Menu principal`)}
         >
           {navItems.map((item) => (
             <div key={item.id} className="navbar-item">

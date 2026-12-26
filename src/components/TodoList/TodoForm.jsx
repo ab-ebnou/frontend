@@ -9,17 +9,19 @@ export default function TodoForm() {
   const { state, actions } = useTodoContext();
   const { _ } = useLingui();
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (inputText.trim() !== "") {
-      actions.addTodo(inputText.trim());
-      setInputText("");
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    const trimmedText = inputText.trim();
+    if (trimmedText === "") {
+      return;
     }
+    actions.addTodo(trimmedText);
+    setInputText("");
   };
 
   return (
     <div>
-      <form onSubmit={handleSubmit}>
+      <form className="todo-form" onSubmit={handleSubmit}>
         <label htmlFor="new-todo">
           <Trans>Nouvelle tâche</Trans>
         </label>
@@ -29,18 +31,27 @@ export default function TodoForm() {
           value={inputText}
           onChange={(e) => setInputText(e.target.value)}
           placeholder={_(msg`Ajouter une nouvelle tâche...`)}
+          aria-invalid={Boolean(state.error)}
+          aria-describedby={state.error ? "todo-form-error" : undefined}
         />
-        <button type="submit" disabled={inputText.trim() === ""}>
+        <button
+          type="submit"
+          disabled={inputText.trim() === "" || state.loading}
+        >
           <Trans>Ajouter</Trans>
         </button>
       </form>
       <div className="form-status">
         {state.loading && (
-          <span>
+          <span role="status" aria-live="polite">
             <Trans>Chargement en cours...</Trans>
           </span>
         )}
-        {state.error && <span>{state.error}</span>}
+        {state.error && (
+          <span id="todo-form-error" className="form-error" role="alert">
+            <Trans>Erreur : {state.error}</Trans>
+          </span>
+        )}
       </div>
     </div>
   );

@@ -4,7 +4,7 @@ import "./index.css";
 import App from "./App.jsx";
 import { i18n, I18nProvider, activate } from "./i18n";
 import { HashRouter } from "react-router";
-import { TodoProvider } from "./contexts/TodoContext";
+import { TodoProvider } from "./contexts/TodoProvider";
 
 activate("fr");
 

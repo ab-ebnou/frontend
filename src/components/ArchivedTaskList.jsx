@@ -1,9 +1,15 @@
 import { Trans } from "@lingui/react/macro";
+import { msg } from "@lingui/core/macro";
+import { useLingui } from "@lingui/react";
 import { useTodoContext } from "../contexts/TodoContext";
+import { useDocumentTitle } from "../hooks/useDocumentTitle";
 
 export default function ArchivedTaskList() {
   const { actions, selectors } = useTodoContext();
+  const { _ } = useLingui();
   const archivedTodos = selectors.getArchivedTodos();
+
+  useDocumentTitle(_(msg`Tâches archivées`));
 
   return (
     <section aria-labelledby="archives-title">
@@ -11,17 +17,18 @@ export default function ArchivedTaskList() {
         <Trans>Tâches archivées</Trans>
       </h1>
       {archivedTodos.length === 0 ? (
-        <p className="empty-state">
+        <div className="empty-state">
           <Trans>Aucune tâche archivée</Trans>
-        </p>
+        </div>
       ) : (
-        <ul>
+        <ul className="todo-list">
           {archivedTodos.map((todo) => (
-            <li key={todo.id}>
-              <span>{todo.text}</span>
+            <li key={todo.id} className="todo-item">
+              <span className="todo-text">{todo.text}</span>
               <button
                 type="button"
                 onClick={() => actions.restoreTodo(todo.id)}
+                aria-label={_(msg`Restaurer ${todo.text}`)}
               >
                 <Trans>Restaurer</Trans>
               </button>

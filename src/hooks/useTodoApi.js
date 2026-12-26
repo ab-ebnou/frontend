@@ -1,40 +1,67 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 
 const BASE_URL = "https://dummyjson.com";
 export const USER_ID = 1;
+
+const requestTodos = async (limit = 10) => {
+  const response = await fetch(`${BASE_URL}/todos?limit=${limit}`);
+  if (!response.ok) {
+    throw new Error(`Erreur HTTP : ${response.status}`);
+  }
+  const data = await response.json();
+  return data.todos.map((todo) => ({
+    id: todo.id,
+    text: todo.todo,
+    completed: todo.completed,
+    isEditing: false,
+    archived: false,
+    userId: todo.userId,
+  }));
+};
 
 export const useTodoApi = () => {
   const [todos, setTodos] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  const fetchTodos = async (limit = 10) => {
+  useEffect(() => {
+    let isCancelled = false;
+
+    const loadInitialTodos = async () => {
+      try {
+        const adaptedTodos = await requestTodos(10);
+        if (!isCancelled) {
+          setTodos(adaptedTodos);
+        }
+      } catch (err) {
+        if (!isCancelled) {
+          setError(err.message);
+        }
+      } finally {
+        if (!isCancelled) {
+          setLoading(false);
+        }
+      }
+    };
+
+    loadInitialTodos();
+
+    return () => {
+      isCancelled = true;
+    };
+  }, []);
+
+  const refetch = useCallback(async (limit = 10) => {
     try {
       setLoading(true);
       setError(null);
-      const response = await fetch(`${BASE_URL}/todos?limit=${limit}`);
-      if (!response.ok) {
-        throw new Error(`Erreur HTTP : ${response.status}`);
-      }
-      const data = await response.json();
-      const adaptedTodos = data.todos.map((todo) => ({
-        id: todo.id,
-        text: todo.todo,
-        completed: todo.completed,
-        isEditing: false,
-        archived: false,
-        userId: todo.userId,
-      }));
+      const adaptedTodos = await requestTodos(limit);
       setTodos(adaptedTodos);
     } catch (err) {
       setError(err.message);
     } finally {
       setLoading(false);
     }
-  };
-
-  useEffect(() => {
-    fetchTodos();
   }, []);
 
   const addTodo = async (text) => {
@@ -49,7 +76,10 @@ export const useTodoApi = () => {
         throw new Error(`Erreur lors de l'ajout : ${response.status}`);
       }
       const data = await response.json();
-      const maxId = todos.reduce((max, t) => Math.max(max, Number(t.id) || 0), 0);
+      const maxId = todos.reduce(
+        (max, todo) => Math.max(max, Number(todo.id) || 0),
+        0,
+      );
       const newTodo = {
         id: maxId + 1,
         text: data.todo,
@@ -70,8 +100,12 @@ export const useTodoApi = () => {
     try {
       setError(null);
       const apiPayload = {};
-      if (updates.text !== undefined) apiPayload.todo = updates.text;
-      if (updates.completed !== undefined) apiPayload.completed = updates.completed;
+      if (updates.text !== undefined) {
+        apiPayload.todo = updates.text;
+      }
+      if (updates.completed !== undefined) {
+        apiPayload.completed = updates.completed;
+      }
 
       const response = await fetch(`${BASE_URL}/todos/${id}`, {
         method: "PUT",
@@ -84,7 +118,7 @@ export const useTodoApi = () => {
       }
 
       setTodos((prev) =>
-        prev.map((todo) => (todo.id === id ? { ...todo, ...updates } : todo))
+        prev.map((todo) => (todo.id === id ? { ...todo, ...updates } : todo)),
       );
     } catch (err) {
       setError(err.message);
@@ -110,6 +144,12 @@ export const useTodoApi = () => {
     }
   };
 
+  const setTodoArchived = (id, archived) => {
+    setTodos((prev) =>
+      prev.map((todo) => (todo.id === id ? { ...todo, archived } : todo)),
+    );
+  };
+
   return {
     todos,
     loading,
@@ -117,6 +157,7 @@ export const useTodoApi = () => {
     addTodo,
     updateTodo,
     deleteTodo,
-    refetch: fetchTodos,
+    setTodoArchived,
+    refetch,
   };
 };

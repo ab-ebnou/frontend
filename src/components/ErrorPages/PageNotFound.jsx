@@ -2,10 +2,13 @@ import { Link } from "react-router";
 import { msg } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { useLingui } from "@lingui/react";
+import { useDocumentTitle } from "../../hooks/useDocumentTitle";
 import { PATHS } from "../../path";
 
 export default function PageNotFound() {
   const { _ } = useLingui();
+
+  useDocumentTitle(_(msg`Page introuvable (404)`));
 
   return (
     <section aria-labelledby="not-found-title">
